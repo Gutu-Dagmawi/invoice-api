@@ -1,6 +1,4 @@
 Rails.application.routes.draw do
-  mount Rswag::Ui::Engine => '/api-docs'
-  mount Rswag::Api::Engine => '/api-docs'
   get "/customers", to: "customers#index"
   get "/customers/:id", to: "customers#show"
   post "/customers", to: "customers#create"

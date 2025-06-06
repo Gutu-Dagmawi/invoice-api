@@ -21,6 +21,8 @@ paths:
                   properties:
                     id:
                       type: integer
+                    code:
+                      type: string
                     name:
                       type: string
                     email:
@@ -37,6 +39,7 @@ paths:
                       format: date-time
                   required:
                   - id
+                  - code
                   - name
                   - email
                   - phone
@@ -57,6 +60,8 @@ paths:
             schema:
               type: object
               properties:
+                code:
+                  type: string
                 name:
                   type: string
                 email:
@@ -66,6 +71,7 @@ paths:
                 address:
                   type: string
               required:
+              - code
               - name
               - email
               - phone
@@ -91,6 +97,8 @@ paths:
                 properties:
                   id:
                     type: integer
+                  code:
+                    type: string
                   name:
                     type: string
                   email:
@@ -107,6 +115,7 @@ paths:
                     format: date-time
                 required:
                 - id
+                - code
                 - name
                 - email
                 - phone
@@ -129,6 +138,8 @@ paths:
             schema:
               type: object
               properties:
+                code:
+                  type: string
                 name:
                   type: string
                 email:
@@ -489,6 +500,8 @@ paths:
                   properties:
                     id:
                       type: integer
+                    code:
+                      type: string
                     name:
                       type: string
                     description:
@@ -504,6 +517,7 @@ paths:
                       format: date-time
                   required:
                   - id
+                  - code
                   - name
                   - description
                   - price
@@ -523,6 +537,8 @@ paths:
             schema:
               type: object
               properties:
+                code:
+                  type: string
                 name:
                   type: string
                 description:
@@ -531,6 +547,7 @@ paths:
                   type: number
                   format: float
               required:
+              - code
               - name
               - description
               - price
@@ -555,6 +572,8 @@ paths:
                 properties:
                   id:
                     type: integer
+                  code:
+                    type: string
                   name:
                     type: string
                   description:
@@ -570,6 +589,7 @@ paths:
                     format: date-time
                 required:
                 - id
+                - code
                 - name
                 - description
                 - price
@@ -591,6 +611,8 @@ paths:
             schema:
               type: object
               properties:
+                code:
+                  type: string
                 name:
                   type: string
                 description:
