@@ -1,7 +1,9 @@
 Rails.application.routes.draw do
   get "/customers", to: "customers#index"
   get "/customers/:id", to: "customers#show"
-  post "/customers", to: "customers#new"
+  post "/customers", to: "customers#create"
+  patch "/customers/:id", to: "customers#update"
+  delete "/customers/:id", to: "customers#destroy"
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
