@@ -1,0 +1,614 @@
+---
+openapi: 3.0.1
+info:
+  title: API V1
+  version: v1
+paths:
+  "/customers":
+    get:
+      summary: Retrieves all customers
+      tags:
+      - Customers
+      responses:
+        '200':
+          description: customers found
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    email:
+                      type: string
+                    phone:
+                      type: string
+                    address:
+                      type: string
+                    created_at:
+                      type: string
+                      format: date-time
+                    updated_at:
+                      type: string
+                      format: date-time
+                  required:
+                  - id
+                  - name
+                  - email
+                  - phone
+                  - address
+    post:
+      summary: Creates a customer
+      tags:
+      - Customers
+      parameters: []
+      responses:
+        '201':
+          description: customer created
+        '422':
+          description: invalid request
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                phone:
+                  type: string
+                address:
+                  type: string
+              required:
+              - name
+              - email
+              - phone
+              - address
+  "/customers/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Retrieves a customer
+      tags:
+      - Customers
+      responses:
+        '200':
+          description: customer found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  email:
+                    type: string
+                  phone:
+                    type: string
+                  address:
+                    type: string
+                  created_at:
+                    type: string
+                    format: date-time
+                  updated_at:
+                    type: string
+                    format: date-time
+                required:
+                - id
+                - name
+                - email
+                - phone
+                - address
+        '404':
+          description: customer not found
+    patch:
+      summary: Updates a customer
+      tags:
+      - Customers
+      parameters: []
+      responses:
+        '200':
+          description: customer updated
+        '404':
+          description: customer not found
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                phone:
+                  type: string
+                address:
+                  type: string
+    delete:
+      summary: Deletes a customer
+      tags:
+      - Customers
+      responses:
+        '204':
+          description: customer deleted
+        '404':
+          description: customer not found
+  "/invoices/{invoice_id}/invoice_items":
+    parameters:
+    - name: invoice_id
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Retrieves all invoice items for an invoice
+      tags:
+      - InvoiceItems
+      responses:
+        '200':
+          description: invoice items found
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    invoice_id:
+                      type: integer
+                    item_id:
+                      type: integer
+                    quantity:
+                      type: integer
+                    price:
+                      type: number
+                      format: float
+                    created_at:
+                      type: string
+                      format: date-time
+                    updated_at:
+                      type: string
+                      format: date-time
+                  required:
+                  - id
+                  - invoice_id
+                  - item_id
+                  - quantity
+                  - price
+        '404':
+          description: invoice not found
+    post:
+      summary: Creates an invoice item
+      tags:
+      - InvoiceItems
+      parameters: []
+      responses:
+        '201':
+          description: invoice item created
+        '422':
+          description: invalid request
+        '404':
+          description: invoice not found
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                item_id:
+                  type: integer
+                quantity:
+                  type: integer
+                price:
+                  type: number
+                  format: float
+              required:
+              - item_id
+              - quantity
+              - price
+  "/invoice_items/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Retrieves an invoice item
+      tags:
+      - InvoiceItems
+      responses:
+        '200':
+          description: invoice item found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  invoice_id:
+                    type: integer
+                  item_id:
+                    type: integer
+                  quantity:
+                    type: integer
+                  price:
+                    type: number
+                    format: float
+                  created_at:
+                    type: string
+                    format: date-time
+                  updated_at:
+                    type: string
+                    format: date-time
+                required:
+                - id
+                - invoice_id
+                - item_id
+                - quantity
+                - price
+        '404':
+          description: invoice item not found
+    patch:
+      summary: Updates an invoice item
+      tags:
+      - InvoiceItems
+      parameters: []
+      responses:
+        '200':
+          description: invoice item updated
+        '404':
+          description: invoice item not found
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                quantity:
+                  type: integer
+                price:
+                  type: number
+                  format: float
+    delete:
+      summary: Deletes an invoice item
+      tags:
+      - InvoiceItems
+      responses:
+        '204':
+          description: invoice item deleted
+        '404':
+          description: invoice item not found
+  "/invoices":
+    get:
+      summary: Retrieves all invoices
+      tags:
+      - Invoices
+      responses:
+        '200':
+          description: invoices found
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    invoice_number:
+                      type: string
+                    generated_on:
+                      type: string
+                      format: date
+                    status:
+                      type: string
+                      enum:
+                      - pending
+                      - in_progress
+                      - completed
+                    customer_id:
+                      type: integer
+                    total_price:
+                      type: number
+                      format: float
+                    created_at:
+                      type: string
+                      format: date-time
+                    updated_at:
+                      type: string
+                      format: date-time
+                  required:
+                  - id
+                  - invoice_number
+                  - generated_on
+                  - status
+                  - customer_id
+                  - total_price
+    post:
+      summary: Creates an invoice
+      tags:
+      - Invoices
+      parameters: []
+      responses:
+        '201':
+          description: invoice created
+        '422':
+          description: invalid request
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                invoice_number:
+                  type: string
+                generated_on:
+                  type: string
+                  format: date
+                status:
+                  type: string
+                  enum:
+                  - pending
+                  - in_progress
+                  - completed
+                customer_id:
+                  type: integer
+                total_price:
+                  type: number
+                  format: float
+              required:
+              - invoice_number
+              - generated_on
+              - status
+              - customer_id
+              - total_price
+  "/invoices/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Retrieves an invoice
+      tags:
+      - Invoices
+      responses:
+        '200':
+          description: invoice found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  invoice_number:
+                    type: string
+                  generated_on:
+                    type: string
+                    format: date
+                  status:
+                    type: string
+                    enum:
+                    - pending
+                    - in_progress
+                    - completed
+                  customer_id:
+                    type: integer
+                  total_price:
+                    type: number
+                    format: float
+                  created_at:
+                    type: string
+                    format: date-time
+                  updated_at:
+                    type: string
+                    format: date-time
+                required:
+                - id
+                - invoice_number
+                - generated_on
+                - status
+                - customer_id
+                - total_price
+        '404':
+          description: invoice not found
+    patch:
+      summary: Updates an invoice
+      tags:
+      - Invoices
+      parameters: []
+      responses:
+        '200':
+          description: invoice updated
+        '404':
+          description: invoice not found
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                invoice_number:
+                  type: string
+                generated_on:
+                  type: string
+                  format: date
+                status:
+                  type: string
+                  enum:
+                  - pending
+                  - in_progress
+                  - completed
+                customer_id:
+                  type: integer
+                total_price:
+                  type: number
+                  format: float
+    delete:
+      summary: Deletes an invoice
+      tags:
+      - Invoices
+      responses:
+        '204':
+          description: invoice deleted
+        '404':
+          description: invoice not found
+  "/items":
+    get:
+      summary: Retrieves all items
+      tags:
+      - Items
+      responses:
+        '200':
+          description: items found
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    description:
+                      type: string
+                    price:
+                      type: number
+                      format: float
+                    created_at:
+                      type: string
+                      format: date-time
+                    updated_at:
+                      type: string
+                      format: date-time
+                  required:
+                  - id
+                  - name
+                  - description
+                  - price
+    post:
+      summary: Creates an item
+      tags:
+      - Items
+      parameters: []
+      responses:
+        '201':
+          description: item created
+        '422':
+          description: invalid request
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+                price:
+                  type: number
+                  format: float
+              required:
+              - name
+              - description
+              - price
+  "/items/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Retrieves an item
+      tags:
+      - Items
+      responses:
+        '200':
+          description: item found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  description:
+                    type: string
+                  price:
+                    type: number
+                    format: float
+                  created_at:
+                    type: string
+                    format: date-time
+                  updated_at:
+                    type: string
+                    format: date-time
+                required:
+                - id
+                - name
+                - description
+                - price
+        '404':
+          description: item not found
+    patch:
+      summary: Updates an item
+      tags:
+      - Items
+      parameters: []
+      responses:
+        '200':
+          description: item updated
+        '404':
+          description: item not found
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+                price:
+                  type: number
+                  format: float
+    delete:
+      summary: Deletes an item
+      tags:
+      - Items
+      responses:
+        '204':
+          description: item deleted
+        '404':
+          description: item not found
+servers:
+- url: https://{defaultHost}
+  variables:
+    defaultHost:
+      default: www.example.com
